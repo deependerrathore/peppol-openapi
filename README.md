@@ -19,6 +19,9 @@ to the committed ones, gate 8/8 green, the bad-spec fixture exits 1, samples 10/
 
 ### How the csv is built
 
+See the [generate_csv.py README](generate_csv.README.md) for script-specific
+usage, input requirements, output columns, and transformation rules.
+
 `generate_csv.py` in detail. Blue is the walk over the XML, orange is the merge and
 write. Each arrow is one rule the script applies.
 
