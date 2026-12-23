@@ -31,6 +31,8 @@ def main():
     print("[2] generate spec")
     rc |= run(PY, "generate_openapi.py", fresh_csv, "--codelists", "codelists",
               "-o", fresh_spec)
+    # gate-green alone doesn't prove determinism: byte-diff proves a re-run
+    # from the zip reproduces the committed csv/json/yaml exactly
     print("[3] byte-diff vs committed")
     for fresh, committed, label in ((fresh_csv, "peppol-bis-3.0-elements.csv", "csv"),
                                     (fresh_spec, "openapi.json", "spec"),

@@ -30,6 +30,8 @@ def main():
             continue
         root = ET.parse(os.path.join(sdir, fname)).getroot()  # trusted local samples, no DTDs
         doc = "creditnote" if local(root.tag) == "CreditNote" else "invoice"
+        # set-matching against csv jsonpaths, not counts/order: 0..n repeats
+        # (documentLine) must not read as misses; a miss is a csv gap first
         known = paths[doc]
         miss, seen = [], 0
 

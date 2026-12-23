@@ -13,6 +13,7 @@ Assertions:
 """
 import csv, json, sys
 
+# pins are v3.1.0-specific: a new zip version must fail loudly here, not slip
 SHARED_TXT = {"legalMonetaryTotal": 8, "accountingSupplierParty": 3,
               "accountingCustomerParty": 3, "taxTotal": 3, "payeeParty": 2,
               "allowanceCharge": 2, "additionalDocumentReference": 2,
@@ -89,6 +90,8 @@ def main():
 
     empties = []
     def walk(o):
+        # whole-schema walk, not properties-only: array-typed #text nodes
+        # (TaxTotal, AllowanceCharge, documentLine items) sit under items
         if isinstance(o, dict):
             if o.get("description") == "":
                 empties.append(1)

@@ -129,6 +129,8 @@ def node_schema(node, tables):
     if is_array(card):
         s = {"type": "array", "items": s}
         if max_items(card):
+            # 1..2 / 0..2 -> array; TaxTotal keeps subtotal+total as two items
+            # distinguished only by description — no discriminator (ruled)
             s["maxItems"] = max_items(card)
     return s
 
@@ -201,6 +203,8 @@ def struct_eq(a, b):
     return a == b
 
 def dedupe(a, b, path, comps):
+    # keys on the property path, not the doc: identical subtrees in both docs
+    # collapse into one component; doc-specific examples never block the hoist
     if path and struct_eq(a, b):
         name = pascal(path)
         while name in comps and comps[name] != a:

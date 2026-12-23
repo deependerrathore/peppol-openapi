@@ -126,6 +126,8 @@ def row(doc, schema, el, path, path_local):
         "doc": doc, "schema": schema, "bt_bg": refs(el, "BUSINESS_TERM"),
         "xml_name": term, "json_name": camel(local(term)),
         "json_type": JSON_TYPE.get(text(el, "DataType"), "string"),
+        # difi writes cardinality only when it deviates from the XSD default
+        # (minOccurs=1,maxOccurs=1), so absent == required once == "1"
         "cardinality": el.get("cardinality") or "1",
         "description": text(el, "Description"), "example": example,
         "attribute": "", "xpath": xpath, "jsonpath": jsonpath,
@@ -139,7 +141,9 @@ def walk(doc, schema, el, path, path_local, out):
     base = path + [term]
     base_local = [] if (not path_local and local(term) in ("Invoice", "CreditNote")) \
         else path_local + [local(term)]
-    for attr in el.findall(NS + "Attribute"):                       # XML attributes
+    # XML attributes become their own rows with a "/@name" xpath suffix, so
+    # the csv stays one-row-per-thing and the spec folds them as child keys
+    for attr in el.findall(NS + "Attribute"):
         at = text(attr, "Term")
         r = row(doc, schema, attr, base, base_local)
         r["attribute"] = at
