@@ -8,7 +8,7 @@ Assertions:
  4 type split 42 number / 30 string (post-alias)
  5 TaxTotal: array, maxItems 2, no discriminator
  6 no empty descriptions
- 7 exactly 7 enums, each <=30 values
+ 7 exactly 6 enums, each <=30 values
  8 both roots exist and $ref shared components
 """
 import csv, json, sys

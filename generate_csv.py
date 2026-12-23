@@ -79,10 +79,6 @@ def merge_rows(rows):
             segs[0] = "Document"
             segs = [NEUTRAL.get(s, s) for s in segs]
             jp = "$." + ".".join(segs)
-        elif inv:
-            segs = jp[2:].split(".")[1:]
-            jp = "$.Document" + ("." + ".".join(NEUTRAL.get(s, s) for s in segs)
-                                 if segs else "")
         else:
             segs = jp[2:].split(".")[1:]
             jp = "$.Document" + ("." + ".".join(NEUTRAL.get(s, s) for s in segs)
@@ -116,10 +112,9 @@ def row(doc, schema, el, path, path_local):
     if not path_local and local(term) in ("Invoice", "CreditNote"):
         jsonpath = "$.Document"  # doc root: no segment, build_tree skips it
     else:
-        jsonpath = "$.Document" + ("." + ".".join(
+        jsonpath = "$.Document." + ".".join(
             NEUTRAL.get(local(t), camel(local(t)))
-            for t in path_local + [term]) if (path_local or local(term)
-            not in ("Invoice", "CreditNote")) else "")
+            for t in path_local + [term])
     ex = next((v for v in el.findall(NS + "Value") if v.get("type") == "EXAMPLE"), None)
     example = " ".join(ex.text.split()) if ex is not None and ex.text else ""
     return {
