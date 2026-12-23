@@ -17,6 +17,45 @@ python run_all.py <zip>          # all of the above, clean-room, plus byte-diffs
 `run_all.py` is the done bar: fresh csv + `openapi.json` + `openapi.yaml` byte-equal
 to the committed ones, gate 8/8 green, the bad-spec fixture exits 1, samples 10/10.
 
+### Pipeline chart
+
+The done bar as a state machine. Each artifact and check is a state, and each script
+that produces or proves it is an arrow. Blue is the build phase, teal is verification.
+
+```mermaid
+---
+title: "Peppol BIS pipeline: difi zip to csv, json, and yaml"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: build
+    lg1: verify
+  }
+  class lg0 blue
+  class lg1 teal
+  s0: Source zip
+  s1: elements.csv
+  s2: openapi.json
+  s3: openapi.yaml
+  s4: gate 8/8
+  s5: samples 10/10
+  s6: Done
+  [*] --> s0
+  s0 --> s1: generate_csv.py reads the difi XML
+  s1 --> s2: generate_openapi.py builds the spec
+  s2 --> s3: the same run writes the YAML
+  s3 --> s4: gate.py checks the 8 rulings
+  s4 --> s5: check_samples.py matches the XML
+  s5 --> s6: mark done
+  class s0 blue
+  class s1 blue
+  class s2 blue
+  class s3 blue
+  class s4 teal
+  class s5 teal
+  class s6 teal
+```
+
 ## What is in the box
 
 - `peppol-bis-3.0-elements.csv` — the single source of truth: one row per
