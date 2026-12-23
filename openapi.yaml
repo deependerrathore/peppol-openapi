@@ -1,0 +1,1664 @@
+openapi: 3.1.0
+info:
+  title: Peppol BIS 3.0 Invoice / CreditNote
+  version: 3.0
+  description: Generated from peppol-bis-3.0-elements.csv.
+paths:
+  /invoice:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Invoice"
+      responses:
+        200:
+          description: OK
+  /credit-note:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreditNote"
+      responses:
+        200:
+          description: OK
+components:
+  schemas:
+    Invoice:
+      type: object
+      properties:
+        customizationID:
+          $ref: "#/components/schemas/customizationID"
+        profileID:
+          $ref: "#/components/schemas/profileID"
+        iD:
+          $ref: "#/components/schemas/iD"
+        issueDate:
+          $ref: "#/components/schemas/issueDate"
+        dueDate:
+          $ref: "#/components/schemas/dueDate"
+        invoiceTypeCode:
+          $ref: "#/components/schemas/invoiceTypeCode"
+        note:
+          $ref: "#/components/schemas/note"
+        taxPointDate:
+          $ref: "#/components/schemas/taxPointDate"
+        documentCurrencyCode:
+          $ref: "#/components/schemas/documentCurrencyCode"
+        taxCurrencyCode:
+          $ref: "#/components/schemas/taxCurrencyCode"
+        accountingCost:
+          $ref: "#/components/schemas/accountingCost"
+        buyerReference:
+          $ref: "#/components/schemas/buyerReference"
+        invoicePeriod:
+          $ref: "#/components/schemas/invoicePeriod"
+        orderReference:
+          $ref: "#/components/schemas/orderReference"
+        billingReference:
+          $ref: "#/components/schemas/billingReference"
+        despatchDocumentReference:
+          $ref: "#/components/schemas/despatchDocumentReference"
+        receiptDocumentReference:
+          $ref: "#/components/schemas/receiptDocumentReference"
+        originatorDocumentReference:
+          $ref: "#/components/schemas/originatorDocumentReference"
+        contractDocumentReference:
+          $ref: "#/components/schemas/contractDocumentReference"
+        additionalDocumentReference:
+          $ref: "#/components/schemas/additionalDocumentReference"
+        projectReference:
+          type: object
+          properties:
+            iD:
+              type: string
+              description: The identification of the project the invoice refers to.
+              example: PID33
+          required:
+            - iD
+        accountingSupplierParty:
+          $ref: "#/components/schemas/accountingSupplierParty"
+        accountingCustomerParty:
+          $ref: "#/components/schemas/accountingCustomerParty"
+        payeeParty:
+          $ref: "#/components/schemas/payeeParty"
+        taxRepresentativeParty:
+          $ref: "#/components/schemas/taxRepresentativeParty"
+        delivery:
+          $ref: "#/components/schemas/delivery"
+        paymentMeans:
+          $ref: "#/components/schemas/paymentMeans"
+        paymentTerms:
+          $ref: "#/components/schemas/paymentTerms"
+        allowanceCharge:
+          $ref: "#/components/schemas/allowanceCharge"
+        taxTotal:
+          $ref: "#/components/schemas/taxTotal"
+        legalMonetaryTotal:
+          $ref: "#/components/schemas/legalMonetaryTotal"
+        documentLine:
+          $ref: "#/components/schemas/documentLine"
+      required:
+        - customizationID
+        - profileID
+        - iD
+        - issueDate
+        - invoiceTypeCode
+        - documentCurrencyCode
+        - accountingSupplierParty
+        - accountingCustomerParty
+        - taxTotal
+        - legalMonetaryTotal
+        - documentLine
+    CreditNote:
+      type: object
+      properties:
+        customizationID:
+          $ref: "#/components/schemas/customizationID"
+        profileID:
+          $ref: "#/components/schemas/profileID"
+        iD:
+          $ref: "#/components/schemas/iD"
+        issueDate:
+          $ref: "#/components/schemas/issueDate"
+        dueDate:
+          $ref: "#/components/schemas/dueDate"
+        invoiceTypeCode:
+          $ref: "#/components/schemas/invoiceTypeCode"
+        note:
+          $ref: "#/components/schemas/note"
+        taxPointDate:
+          $ref: "#/components/schemas/taxPointDate"
+        documentCurrencyCode:
+          $ref: "#/components/schemas/documentCurrencyCode"
+        taxCurrencyCode:
+          $ref: "#/components/schemas/taxCurrencyCode"
+        accountingCost:
+          $ref: "#/components/schemas/accountingCost"
+        buyerReference:
+          $ref: "#/components/schemas/buyerReference"
+        invoicePeriod:
+          $ref: "#/components/schemas/invoicePeriod"
+        orderReference:
+          $ref: "#/components/schemas/orderReference"
+        billingReference:
+          $ref: "#/components/schemas/billingReference"
+        despatchDocumentReference:
+          $ref: "#/components/schemas/despatchDocumentReference"
+        receiptDocumentReference:
+          $ref: "#/components/schemas/receiptDocumentReference"
+        originatorDocumentReference:
+          $ref: "#/components/schemas/originatorDocumentReference"
+        contractDocumentReference:
+          $ref: "#/components/schemas/contractDocumentReference"
+        additionalDocumentReference:
+          $ref: "#/components/schemas/additionalDocumentReference"
+        accountingSupplierParty:
+          $ref: "#/components/schemas/accountingSupplierParty"
+        accountingCustomerParty:
+          $ref: "#/components/schemas/accountingCustomerParty"
+        payeeParty:
+          $ref: "#/components/schemas/payeeParty"
+        taxRepresentativeParty:
+          $ref: "#/components/schemas/taxRepresentativeParty"
+        delivery:
+          $ref: "#/components/schemas/delivery"
+        paymentMeans:
+          $ref: "#/components/schemas/paymentMeans"
+        paymentTerms:
+          $ref: "#/components/schemas/paymentTerms"
+        allowanceCharge:
+          $ref: "#/components/schemas/allowanceCharge"
+        taxTotal:
+          $ref: "#/components/schemas/taxTotal"
+        legalMonetaryTotal:
+          $ref: "#/components/schemas/legalMonetaryTotal"
+        documentLine:
+          $ref: "#/components/schemas/documentLine"
+      required:
+        - customizationID
+        - profileID
+        - iD
+        - issueDate
+        - invoiceTypeCode
+        - documentCurrencyCode
+        - accountingSupplierParty
+        - accountingCustomerParty
+        - taxTotal
+        - legalMonetaryTotal
+        - documentLine
+    customizationID:
+      type: string
+      description: An identification of the specification containing the total set of rules regarding semantic content, cardinalities and business rules to which the data contained in the instance document conforms.
+    profileID:
+      type: string
+      description: Identifies the business process context in which the transaction appears, to enable the Buyer to process the Invoice in an appropriate way.
+    iD:
+      type: string
+      description: A unique identification of the Invoice. The sequential number required in Article 226(2) of the directive 2006/112/EC [2], to uniquely identify the Invoice within the business context, time-frame, operating systems and records of the Seller. No identification scheme is to be used.
+      example: 33445566
+    issueDate:
+      type: string
+      description: The date when the Invoice was issued. Format "YYYY-MM-DD"
+      example: 2017-11-01
+    dueDate:
+      type: string
+      description: The date when the payment is due.Format "YYYY-MM-DD". In case the Amount due for payment (BT-115) is positive, either the Payment due date (BT-9) or the Payment terms (BT-20) shall be present.
+      example: 2017-11-01
+    invoiceTypeCode:
+      type: string
+      enum:
+        - 71
+        - 80
+        - 82
+        - 84
+        - 102
+        - 218
+        - 219
+        - 326
+        - 331
+        - 380
+        - 382
+        - 383
+        - 384
+        - 386
+        - 388
+        - 389
+        - 393
+        - 395
+        - 553
+        - 575
+        - 623
+        - 780
+        - 817
+        - 870
+        - 875
+        - 876
+        - 877
+      description: A code specifying the functional type of the Invoice.
+      example: 380
+    note:
+      type: string
+      description: A textual note that gives unstructured information that is relevant to the Invoice as a whole.Such as the reason for any correction or assignment note in case the invoice has been factored. The element is not repeatable, except when both the Buyer and Seller are German, in which case the element can be repeated to meet specific legal requirements.
+      example: Please note our new phone number 33 44 55 66
+    taxPointDate:
+      type: string
+      description: The date when the VAT becomes accountable for the Seller and for the Buyer in so far as that date can be determined and differs from the date of issue of the invoice, according to the VAT directive.This element is required if the Value added tax point date is different from the Invoice issue date.
+      example: 2017-11-01
+    documentCurrencyCode:
+      type: string
+      description: "The currency in which all Invoice amounts are given, except for the Total VAT amount in accounting currency. Only one currency shall be used in the Invoice, except for the VAT accounting currency code (BT-6) and the invoice total VAT amount in accounting currency (BT-111). Codelist: ISO4217."
+      example: EUR
+    taxCurrencyCode:
+      type: string
+      description: "The currency used for VAT accounting and reporting purposes as accepted or required in the country of the Seller. Shall be used in combination with the Invoice total VAT amount in accounting currency (BT-111), when the VAT accounting currency code differs from the Invoice currency code. Codelist: ISO4217."
+      example: SEK
+    accountingCost:
+      type: string
+      description: A textual value that specifies where to book the relevant data into the Buyer's financial accounts.
+      example: 4217:2323:2323
+    buyerReference:
+      type: string
+      description: An identifier assigned by the Buyer used for internal routing purposes. An invoice must have buyer reference or purchase order reference (BT-13).
+      example: abs1234
+    invoicePeriod:
+      type: object
+      properties:
+        startDate:
+          type: string
+          description: The date when the Invoice period starts. Format = "YYYY-MM-DD".
+          example: 2017-10-01
+        endDate:
+          type: string
+          description: The date when the Invoice period ends. Format = "YYYY-MM-DD".
+          example: 2017-10-31
+        descriptionCode:
+          type: string
+          enum:
+            - 3
+            - 35
+            - 432
+          description: The code of the date when the VAT becomes accountable for the Seller and for the Buyer.
+          example: 35
+    orderReference:
+      type: object
+      properties:
+        iD:
+          type: string
+          description: An identifier of a referenced purchase order, issued by the Buyer. An invoice must have buyer reference (BT-10) or purchase order reference. In cases where sales order reference is provided, but there's no purchase order reference, then use value "NA" as this element is mandatory in UBL.
+          example: 98776
+        salesOrderID:
+          type: string
+          description: An identifier of a referenced sales order, issued by the Seller. In cases where sales order reference is provided, but there's no purchase order reference, then set cac:OrderReference/cbc:ID to value "NA" as this element is mandatory in UBL.
+          example: 112233
+      required:
+        - iD
+    billingReference:
+      type: array
+      items:
+        type: object
+        properties:
+          invoiceDocumentReference:
+            type: object
+            properties:
+              iD:
+                type: string
+                description: The identification of an Invoice that was previously sent by the Seller.
+                example: inv123
+              issueDate:
+                type: string
+                description: The date when the Preceding Invoice was issued.Shall be provided in case the Preceding Invoice identifier is not unique. Format = "YYYY-MM-DD".
+                example: 2017-09-15
+            required:
+              - iD
+        required:
+          - invoiceDocumentReference
+    despatchDocumentReference:
+      type: object
+      properties:
+        iD:
+          type: string
+          description: An identifier of a referenced despatch advice.
+          example: desp98
+      required:
+        - iD
+    receiptDocumentReference:
+      type: object
+      properties:
+        iD:
+          type: string
+          description: An identifier of a referenced receiving advice.
+          example: rec98
+      required:
+        - iD
+    originatorDocumentReference:
+      type: object
+      properties:
+        iD:
+          type: string
+          description: The identification of the call for tender or lot the invoice relates to.
+          example: PPID-123
+      required:
+        - iD
+    contractDocumentReference:
+      type: object
+      properties:
+        iD:
+          type: string
+          description: The identification of a contract.
+          example: 123Contractref
+      required:
+        - iD
+    additionalDocumentReference:
+      type: array
+      items:
+        type: object
+        properties:
+          iD:
+            type: object
+            properties:
+              schemeID:
+                type: string
+                description: "The identification scheme identifier of the Invoiced object identifier. Codelist: UNCL1153."
+                example: AUN
+              "#text":
+                type: string
+                description: An identifier for an object on which the invoice is based, given by the Seller, or the identifier for the supporting document.
+                example: AB23456
+            required:
+              - "#text"
+          documentTypeCode:
+            type: string
+            description: Code "130" MUST be used to indicate an invoice object reference. Not used for other additional documents
+          documentDescription:
+            type: string
+            description: "A description of the supporting document, such as: timesheet, usage report etc."
+            example: Time list
+          attachment:
+            type: object
+            properties:
+              embeddedDocumentBinaryObject:
+                type: object
+                properties:
+                  mimeCode:
+                    type: string
+                    enum:
+                      - application/pdf
+                      - application/vnd.oasis.opendocument.spreadsheet
+                      - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+                      - image/jpeg
+                      - image/png
+                      - text/csv
+                    description: The mime code of the attached document.
+                    example: text/csv
+                  filename:
+                    type: string
+                    description: The file name of the attached document
+                    example: Hours-spent.csv
+                  "#text":
+                    type: string
+                    description: An attached document embedded as binary object (Base64) or sent together with the invoice.
+                    example: aHR0cHM6Ly90ZXN0LXZlZmEuZGlmaS5uby9wZXBwb2xiaXMvcG9hY2MvYmlsbGluZy8zLjAvYmlzLw==
+                required:
+                  - mimeCode
+                  - filename
+              externalReference:
+                type: object
+                properties:
+                  uRI:
+                    type: string
+                    description: The URL (Uniform Resource Locator) that identifies where the external document is located. A means of locating the resource, including its primary access mechanism, e.g. http:// or ftp://.
+                    example: http://www.example.com/index.html
+                required:
+                  - uRI
+        required:
+          - iD
+    accountingSupplierParty:
+      type: object
+      properties:
+        party:
+          type: object
+          properties:
+            endpointID:
+              type: object
+              properties:
+                schemeID:
+                  type: string
+                  description: "The identification scheme identifier of the Seller electronic address Codelist: eas."
+                  example: 0088
+                "#text":
+                  type: string
+                  description: Identifies the Seller's electronic address to which the application level response to the invoice may be delivered.
+                  example: 7300010000001
+              required:
+                - schemeID
+                - "#text"
+            partyIdentification:
+              type: array
+              items:
+                type: object
+                properties:
+                  iD:
+                    type: object
+                    properties:
+                      schemeID:
+                        type: string
+                        description: "The identification scheme identifier of the Seller identifier. For bank assigned creditor identifier (BT-90), value MUST be \"SEPA\" Codelist: ICD;SEPA."
+                        example: 0088
+                      "#text":
+                        type: string
+                        description: This element is used for both the identification of the Seller, or the unique banking reference identifier of Seller (assigned by the Seller bank.). For seller identification use ICD code list, for SEPA bank assigned creditor reference, use SEPA. In order for the buyer to automatically identify a supplier, the Seller identifier (BT-29), the Seller legal registration identifier (BT-30) and/or the Seller VAT identifier (BT-31) shall be present
+                        example: 5060012349998
+                    required:
+                      - "#text"
+                required:
+                  - iD
+            partyName:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: A name by which the Seller is known, other than Seller name (also known as Business name).
+                  example: Seller Business Name AS
+              required:
+                - name
+            postalAddress:
+              type: object
+              properties:
+                streetName:
+                  type: string
+                  description: The main address line in an address.
+                  example: Main Street 1
+                additionalStreetName:
+                  type: string
+                  description: An additional address line in an address that can be used to give further details supplementing the main line.
+                  example: Po Box 351
+                cityName:
+                  type: string
+                  description: The common name of the city, town or village, where the Seller address is located.
+                  example: London
+                postalZone:
+                  type: string
+                  description: The identifier for an addressable group of properties according to the relevant postal service.
+                  example: W1G 8LZ
+                countrySubentity:
+                  type: string
+                  description: The subdivision of a country.
+                  example: Region A
+                addressLine:
+                  type: object
+                  properties:
+                    line:
+                      type: string
+                      description: An additional address line in an address that can be used to give further details supplementing the main line.
+                      example: Building 23
+                  required:
+                    - line
+                country:
+                  type: object
+                  properties:
+                    identificationCode:
+                      type: string
+                      description: "A code that identifies the country. Codelist: ISO3166."
+                      example: GB
+                  required:
+                    - identificationCode
+              required:
+                - country
+            partyTaxScheme:
+              type: array
+              items:
+                type: object
+                properties:
+                  companyID:
+                    type: string
+                    description: The Seller's VAT identifier (also known as Seller VAT identification number) or the local identification (defined by the Seller’s address) of the Seller for tax purposes or a reference that enables the Seller to state his registered tax status. In order for the buyer to automatically identify a supplier, the Seller identifier (BT-29), the Seller legal registration identifier (BT-30) and/or the Seller VAT identifier (BT-31) shall be present
+                    example: NO999888777
+                  taxScheme:
+                    type: object
+                    properties:
+                      iD:
+                        type: string
+                        description: Mandatory element. For Seller VAT identifier (BT-31), use value “VAT”, for the seller tax registration identifier (BT-32), use != "VAT"
+                        example: VAT
+                    required:
+                      - iD
+                required:
+                  - companyID
+                  - taxScheme
+              maxItems: 2
+            partyLegalEntity:
+              type: object
+              properties:
+                registrationName:
+                  type: string
+                  description: The full formal name by which the Seller is registered in the national registry of legal entities or as a Taxable person or otherwise trades as a person or persons.
+                  example: Full Formal Seller Name LTD.
+                companyID:
+                  type: object
+                  properties:
+                    schemeID:
+                      type: string
+                      description: "The identification scheme identifier of the Seller legal registration identifier. Codelist: ICD."
+                      example: 0002
+                    "#text":
+                      type: string
+                      description: An identifier issued by an official registrar that identifies the Seller as a legal entity or person. In order for the buyer to automatically identify a supplier, the Seller identifier (BT-29), the Seller legal registration identifier (BT-30) and/or the Seller VAT identifier (BT-31) shall be present
+                      example: 987654321
+                companyLegalForm:
+                  type: string
+                  description: Additional legal information relevant for the Seller.
+                  example: Share capital
+              required:
+                - registrationName
+            contact:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: A contact point for a legal entity or person.
+                  example: xyz123
+                telephone:
+                  type: string
+                  description: A phone number for the contact point.
+                  example: 887 654 321
+                electronicMail:
+                  type: string
+                  description: An e-mail address for the contact point.
+                  example: test.name@foo.bar
+          required:
+            - endpointID
+            - postalAddress
+            - partyLegalEntity
+      required:
+        - party
+    accountingCustomerParty:
+      type: object
+      properties:
+        party:
+          type: object
+          properties:
+            endpointID:
+              type: object
+              properties:
+                schemeID:
+                  type: string
+                  description: "The identification scheme identifier of the Buyer electronic address. Codelist: eas."
+                  example: 0192
+                "#text":
+                  type: string
+                  description: Identifies the Buyer's electronic address to which the invoice is delivered.
+                  example: 987654321
+              required:
+                - schemeID
+                - "#text"
+            partyIdentification:
+              type: object
+              properties:
+                iD:
+                  type: object
+                  properties:
+                    schemeID:
+                      type: string
+                      description: "The identification scheme identifier of the Buyer identifier. Codelist: ICD."
+                      example: 0088
+                    "#text":
+                      type: string
+                      description: An identifier of the Buyer.
+                      example: SE8765456787
+                  required:
+                    - "#text"
+              required:
+                - iD
+            partyName:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: A name by which the Buyer is known, other than Buyer name (also known as Business name).
+                  example: Buyer Trading Name
+              required:
+                - name
+            postalAddress:
+              type: object
+              properties:
+                streetName:
+                  type: string
+                  description: The main address line in an address.
+                  example: Hovudgatan 32
+                additionalStreetName:
+                  type: string
+                  description: An additional address line in an address that can be used to give further details supplementing the main line.
+                  example: Po box 43
+                cityName:
+                  type: string
+                  description: The common name of the city, town or village, where the Buyer's address is located.
+                  example: Stockholm
+                postalZone:
+                  type: string
+                  description: The identifier for an addressable group of properties according to the relevant postal service.
+                  example: 34567
+                countrySubentity:
+                  type: string
+                  description: The subdivision of a country.
+                  example: Region A
+                addressLine:
+                  type: object
+                  properties:
+                    line:
+                      type: string
+                      description: An additional address line in an address that can be used to give further details supplementing the main line.
+                      example: Building F2
+                  required:
+                    - line
+                country:
+                  type: object
+                  properties:
+                    identificationCode:
+                      type: string
+                      description: "A code that identifies the country. Codelist: ISO3166."
+                      example: SE
+                  required:
+                    - identificationCode
+              required:
+                - country
+            partyTaxScheme:
+              type: object
+              properties:
+                companyID:
+                  type: string
+                  description: The Buyer's VAT identifier (also known as Buyer VAT identification number).
+                  example: SE8765456787
+                taxScheme:
+                  type: object
+                  properties:
+                    iD:
+                      type: string
+                      description: Mandatory element. Use “VAT”
+                  required:
+                    - iD
+              required:
+                - companyID
+                - taxScheme
+            partyLegalEntity:
+              type: object
+              properties:
+                registrationName:
+                  type: string
+                  description: The full name of the Buyer.
+                  example: Buyer Full Name AS
+                companyID:
+                  type: object
+                  properties:
+                    schemeID:
+                      type: string
+                      description: "The identification scheme identifier of the Buyer legal registration identifier. Codelist: ICD."
+                      example: 0007
+                    "#text":
+                      type: string
+                      description: An identifier issued by an official registrar that identifies the Buyer as a legal entity or person.
+                      example: 5560104525
+              required:
+                - registrationName
+            contact:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: A contact point for a legal entity or person.
+                  example: Jens Jensen
+                telephone:
+                  type: string
+                  description: A phone number for the contact point.
+                  example: 876 654 321
+                electronicMail:
+                  type: string
+                  description: An e-mail address for the contact point.
+                  example: jens.j@buyer.se
+          required:
+            - endpointID
+            - postalAddress
+            - partyLegalEntity
+      required:
+        - party
+    payeeParty:
+      type: object
+      properties:
+        partyIdentification:
+          type: object
+          properties:
+            iD:
+              type: object
+              properties:
+                schemeID:
+                  type: string
+                  description: "The identification scheme identifier of the payee identifier. For bank assigned creditor identifier (BT-90), value MUST be \"SEPA\" Codelist: ICD;SEPA."
+                  example: SEPA
+                "#text":
+                  type: string
+                  description: This element is used for both the identification of the Payee, or the unique banking reference identifier of Payee (assigned by the Payee bank.) For payee identification use ICD code list, for SEPA bank assigned creditor reference, use SEPA.
+                  example: FR932874294
+              required:
+                - "#text"
+          required:
+            - iD
+        partyName:
+          type: object
+          properties:
+            name:
+              type: string
+              description: The name of the Payee.
+              example: Payee Name Ltd
+          required:
+            - name
+        partyLegalEntity:
+          type: object
+          properties:
+            companyID:
+              type: object
+              properties:
+                schemeID:
+                  type: string
+                  description: "The identification scheme identifier of the Payee legal registration identifier. Codelist: ICD."
+                  example: 0002
+                "#text":
+                  type: string
+                  description: An identifier issued by an official registrar that identifies the Payee as a legal entity or person.
+                  example: FR932874294
+              required:
+                - "#text"
+          required:
+            - companyID
+      required:
+        - partyName
+    taxRepresentativeParty:
+      type: object
+      properties:
+        partyName:
+          type: object
+          properties:
+            name:
+              type: string
+              description: The full name of the Seller's tax representative party.
+              example: Tax Representative Name AS
+          required:
+            - name
+        postalAddress:
+          type: object
+          properties:
+            streetName:
+              type: string
+              description: The main address line in an address.
+              example: Lille gatan 545
+            additionalStreetName:
+              type: string
+              description: An additional address line in an address that can be used to give further details supplementing the main line.
+              example: Po Box 987
+            cityName:
+              type: string
+              description: The common name of the city, town or village, where the tax representative address is located.
+              example: Göteborg
+            postalZone:
+              type: string
+              description: The identifier for an addressable group of properties according to the relevant postal service.
+              example: 12345
+            countrySubentity:
+              type: string
+              description: The subdivision of a country.
+              example: Region Vest
+            addressLine:
+              type: object
+              properties:
+                line:
+                  type: string
+                  description: An additional address line in an address that can be used to give further details supplementing the main line.
+                  example: A87
+              required:
+                - line
+            country:
+              type: object
+              properties:
+                identificationCode:
+                  type: string
+                  description: "A code that identifies the country. Codelist: ISO3166."
+                  example: SE
+              required:
+                - identificationCode
+          required:
+            - country
+        partyTaxScheme:
+          type: object
+          properties:
+            companyID:
+              type: string
+              description: The VAT identifier of the Seller's tax representative party.
+              example: FR932874294
+            taxScheme:
+              type: object
+              properties:
+                iD:
+                  type: string
+                  description: Mandatory element. Use “VAT”
+              required:
+                - iD
+          required:
+            - companyID
+            - taxScheme
+      required:
+        - partyName
+        - postalAddress
+        - partyTaxScheme
+    delivery:
+      type: object
+      properties:
+        actualDeliveryDate:
+          type: string
+          description: The date on which the supply of goods or services was made or completed. Format = "YYYY-MM-DD"
+          example: 2017-12-01
+        deliveryLocation:
+          type: object
+          properties:
+            iD:
+              type: object
+              properties:
+                schemeID:
+                  type: string
+                  description: "The identification scheme identifier of the Deliver to location identifier. Codelist: ICD."
+                  example: 0088
+                "#text":
+                  type: string
+                  description: An identifier for the location at which the goods and services are delivered.
+                  example: 83745498753497
+            address:
+              type: object
+              properties:
+                streetName:
+                  type: string
+                  description: The main address line in an address.
+                  example: Delivery Street 1
+                additionalStreetName:
+                  type: string
+                  description: An additional address line in an address that can be used to give further details supplementing the main line.
+                  example: Delivery Street 2
+                cityName:
+                  type: string
+                  description: The common name of the city, town or village, where the deliver to address is located.
+                  example: Malmö
+                postalZone:
+                  type: string
+                  description: The identifier for an addressable group of properties according to the relevant postal service.
+                  example: 86756
+                countrySubentity:
+                  type: string
+                  description: The subdivision of a country.
+                  example: South Region
+                addressLine:
+                  type: object
+                  properties:
+                    line:
+                      type: string
+                      description: An additional address line in an address that can be used to give further details supplementing the main line.
+                      example: C54
+                  required:
+                    - line
+                country:
+                  type: object
+                  properties:
+                    identificationCode:
+                      type: string
+                      description: "A code that identifies the country. Codelist: ISO3166."
+                      example: SE
+                  required:
+                    - identificationCode
+              required:
+                - country
+        deliveryParty:
+          type: object
+          properties:
+            partyName:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: The name of the party to which the goods and services are delivered.
+                  example: Deliver name
+              required:
+                - name
+          required:
+            - partyName
+    paymentMeans:
+      type: array
+      items:
+        type: object
+        properties:
+          paymentMeansCode:
+            type: object
+            properties:
+              name:
+                type: string
+                description: The means, expressed as text, for how a payment is expected to be or has been settled.
+                example: Credit transfer
+              "#text":
+                type: string
+                description: "The means, expressed as code, for how a payment is expected to be or has been settled. Codelist: UNCL4461."
+                example: 30
+            required:
+              - "#text"
+          paymentID:
+            type: string
+            description: A textual value used to establish a link between the payment and the Invoice, issued by the Seller. Used for creditor's critical reconciliation information. This information element helps the Seller to assign an incoming payment to the relevant payment process.
+            example: 432948234234234
+          cardAccount:
+            type: object
+            properties:
+              primaryAccountNumberID:
+                type: string
+                description: The Primary Account Number (PAN) of the card used for payment.In accordance with card payments security standards, an invoice should never include a full card primary account number.
+                example: 1234
+              networkID:
+                type: string
+                description: Syntax required element not related to a business term.
+                example: NA
+              holderName:
+                type: string
+                description: The name of the payment card holder.
+                example: John Doe
+            required:
+              - primaryAccountNumberID
+              - networkID
+          payeeFinancialAccount:
+            type: object
+            properties:
+              iD:
+                type: string
+                description: A unique identifier of the financial payment account, at a payment service provider, to which payment should be made. Such as IBAN or BBAN.
+                example: NO99991122222
+              name:
+                type: string
+                description: The name of the payment account, at a payment service provider, to which payment should be made.
+                example: Payment Account
+              financialInstitutionBranch:
+                type: object
+                properties:
+                  iD:
+                    type: string
+                    description: An identifier for the payment service provider where a payment account is located. Such as a BIC or a national clearing code where required. No identification scheme Identifier to be used.
+                    example: 9999
+                required:
+                  - iD
+            required:
+              - iD
+          paymentMandate:
+            type: object
+            properties:
+              iD:
+                type: string
+                description: Unique identifier assigned by the Payee for referencing the direct debit mandate. Used in order to pre-notify the Buyer of a SEPA direct debit.
+                example: 123456
+              payerFinancialAccount:
+                type: object
+                properties:
+                  iD:
+                    type: string
+                    description: The account to be debited by the direct debit.
+                    example: 12345676543
+                required:
+                  - iD
+        required:
+          - paymentMeansCode
+    paymentTerms:
+      type: object
+      properties:
+        note:
+          type: string
+          description: A textual description of the payment terms that apply to the amount due for payment (Including description of possible penalties). In case the Amount due for payment (BT-115) is positive, either the Payment due date (BT-9) or the Payment terms (BT-20) shall be present.
+          example: Net within 30 days
+      required:
+        - note
+    allowanceCharge:
+      type: array
+      items:
+        type: object
+        properties:
+          chargeIndicator:
+            type: string
+            description: Use “true” when informing about Charges and “false” when informing about Allowances.
+            example: "false"
+          allowanceChargeReasonCode:
+            type: string
+            description: "The reason for the document level allowance or charge, expressed as a code. For allowances a subset of codelist UNCL5189 is to be used, and for charges codelist UNCL7161 applies. The Document level allowance reason code and the Document level allowance reason shall indicate the same allowance reason Codelist: UNCL5189;UNCL7161."
+            example: 95
+          allowanceChargeReason:
+            type: string
+            description: The reason for the document level allowance or charge, expressed as text. The Document level allowance reason code and the Document level allowance reason shall indicate the same allowance reason
+            example: Discount
+          multiplierFactorNumeric:
+            type: number
+            description: The percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20.
+            example: 20
+          amount:
+            type: object
+            properties:
+              currencyID:
+                type: string
+                description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                example: EUR
+              "#text":
+                type: number
+                description: The amount of an allowance or a charge, without VAT. Must be rounded to maximum 2 decimals
+                example: 200
+            required:
+              - currencyID
+              - "#text"
+          baseAmount:
+            type: object
+            properties:
+              currencyID:
+                type: string
+                description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                example: EUR
+              "#text":
+                type: number
+                description: The base amount that may be used, in conjunction with the document level allowance or charge percentage, to calculate the document level allowance or charge amount. Must be rounded to maximum 2 decimals
+                example: 1000
+            required:
+              - currencyID
+          taxCategory:
+            type: object
+            properties:
+              iD:
+                type: string
+                enum:
+                  - AE
+                  - B
+                  - E
+                  - G
+                  - K
+                  - L
+                  - M
+                  - O
+                  - S
+                  - Z
+                description: A coded identification of what VAT category applies to the document level allowance or charge.
+                example: S
+              percent:
+                type: number
+                description: The VAT rate, represented as percentage that applies to the document level allowance or charge.
+                example: 25
+              taxScheme:
+                type: object
+                properties:
+                  iD:
+                    type: string
+                    description: Mandatory element. Use “VAT”
+                required:
+                  - iD
+            required:
+              - iD
+              - taxScheme
+        required:
+          - chargeIndicator
+          - amount
+          - taxCategory
+    taxTotal:
+      type: array
+      items:
+        type: object
+        properties:
+          taxAmount:
+            type: object
+            properties:
+              currencyID:
+                type: string
+                description: "Mandatory attribute. Use BT-5 or BT-6. Codelist: ISO4217."
+                example: EUR
+              "#text":
+                type: number
+                description: The total VAT amount for the Invoice or the VAT total amount expressed in the accounting currency accepted or required in the country of the Seller. Must be rounded to maximum 2 decimals
+                example: 486.25
+            required:
+              - currencyID
+              - "#text"
+          taxSubtotal:
+            type: array
+            items:
+              type: object
+              properties:
+                taxableAmount:
+                  type: object
+                  properties:
+                    currencyID:
+                      type: string
+                      description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                      example: EUR
+                    "#text":
+                      type: number
+                      description: Sum of all taxable amounts subject to a specific VAT category code and VAT category rate (if the VAT category rate is applicable). Must be rounded to maximum 2 decimals.
+                      example: 1945.00
+                  required:
+                    - currencyID
+                    - "#text"
+                taxAmount:
+                  type: object
+                  properties:
+                    currencyID:
+                      type: string
+                      description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                      example: EUR
+                    "#text":
+                      type: number
+                      description: The total VAT amount for a given VAT category. Must be rounded to maximum 2 decimals.
+                      example: 486.25
+                  required:
+                    - currencyID
+                    - "#text"
+                taxCategory:
+                  type: object
+                  properties:
+                    iD:
+                      type: string
+                      enum:
+                        - AE
+                        - B
+                        - E
+                        - G
+                        - K
+                        - L
+                        - M
+                        - O
+                        - S
+                        - Z
+                      description: Coded identification of a VAT category.
+                      example: S
+                    percent:
+                      type: number
+                      description: The VAT rate, represented as percentage that applies for the relevant VAT category.
+                      example: 25
+                    taxExemptionReasonCode:
+                      type: string
+                      description: "A coded statement of the reason for why the amount is exempted from VAT. Codelist: vatex."
+                    taxExemptionReason:
+                      type: string
+                      description: A textual statement of the reason why the amount is exempted from VAT or why no VAT is being charged.
+                      example: Exempt
+                    taxScheme:
+                      type: object
+                      properties:
+                        iD:
+                          type: string
+                          description: Mandatory element. Use “VAT”
+                      required:
+                        - iD
+                  required:
+                    - iD
+                    - taxScheme
+              required:
+                - taxableAmount
+                - taxAmount
+                - taxCategory
+        required:
+          - taxAmount
+      maxItems: 2
+    legalMonetaryTotal:
+      type: object
+      properties:
+        lineExtensionAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: Sum of all Invoice line net amounts in the Invoice. Must be rounded to maximum 2 decimals.
+              example: 3800.0
+          required:
+            - currencyID
+            - "#text"
+        taxExclusiveAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: The total amount of the Invoice without VAT. Must be rounded to maximum 2 decimals.
+              example: 3600.0
+          required:
+            - currencyID
+            - "#text"
+        taxInclusiveAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: The total amount of the Invoice with VAT. Must be rounded to maximum 2 decimals.
+              example: 4500.0
+          required:
+            - currencyID
+            - "#text"
+        allowanceTotalAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: Sum of all allowances on document level in the Invoice. Must be rounded to maximum 2 decimals.
+              example: 200.0
+          required:
+            - currencyID
+        chargeTotalAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: Sum of all charges on document level in the Invoice. Must be rounded to maximum 2 decimals.
+              example: 0.0
+          required:
+            - currencyID
+        prepaidAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: The sum of amounts which have been paid in advance. Must be rounded to maximum 2 decimals.
+              example: 1000.0
+          required:
+            - currencyID
+        payableRoundingAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: The amount to be added to the invoice total to round the amount to be paid. Must be rounded to maximum 2 decimals.
+              example: 0.0
+          required:
+            - currencyID
+        payableAmount:
+          type: object
+          properties:
+            currencyID:
+              type: string
+              description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+              example: EUR
+            "#text":
+              type: number
+              description: The outstanding amount that is requested to be paid. Must be rounded to maximum 2 decimals.
+              example: 3500.0
+          required:
+            - currencyID
+            - "#text"
+      required:
+        - lineExtensionAmount
+        - taxExclusiveAmount
+        - taxInclusiveAmount
+        - payableAmount
+    documentLine:
+      type: array
+      items:
+        type: object
+        properties:
+          iD:
+            type: string
+            description: A unique identifier for the individual line within the Invoice.
+            example: 12
+          note:
+            type: string
+            description: A textual note that gives unstructured information that is relevant to the Invoice line.
+            example: New article number 12345
+          quantity:
+            type: object
+            properties:
+              unitCode:
+                type: string
+                description: "The unit of measure that applies to the invoiced quantity. Codes for unit of packaging from UNECE Recommendation No. 21 can be used in accordance with the descriptions in the \"Intro\" section of UN/ECE Recommendation 20, Revision 11 (2015): The 2 character alphanumeric code values in UNECE Recommendation 21 shall be used. To avoid duplication with existing code values in UNECE Recommendation No. 20, each code value from UNECE Recommendation 21 shall be prefixed with an \u201cX\u201d, resulting in a 3 alphanumeric code when used as a unit of measure. Codelist: UNECERec20."
+                example: C62
+              "#text":
+                type: number
+                description: The quantity of items (goods or services) that is charged in the Invoice line.
+                example: 100
+            required:
+              - unitCode
+              - "#text"
+          lineExtensionAmount:
+            type: object
+            properties:
+              currencyID:
+                type: string
+                description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                example: EUR
+              "#text":
+                type: number
+                description: The total amount of the Invoice line. The amount is “net” without VAT, i.e. inclusive of line level allowances and charges as well as other relevant taxes. Must be rounded to maximum 2 decimals.
+                example: 2145.00
+            required:
+              - currencyID
+              - "#text"
+          accountingCost:
+            type: string
+            description: A textual value that specifies where to book the relevant data into the Buyer's financial accounts.
+            example: 1287:65464
+          invoicePeriod:
+            type: object
+            properties:
+              startDate:
+                type: string
+                description: The date when the Invoice period for this Invoice line starts. Format ="YYYY-MM-DD"
+                example: 2017-10-05
+              endDate:
+                type: string
+                description: The date when the Invoice period for this Invoice line ends. Format ="YYYY-MM-DD"
+                example: 2017-10-15
+          orderLineReference:
+            type: object
+            properties:
+              lineID:
+                type: string
+                description: An identifier for a referenced line within a purchase order, issued by the Buyer.
+                example: 3
+            required:
+              - lineID
+          documentReference:
+            type: object
+            properties:
+              iD:
+                type: object
+                properties:
+                  schemeID:
+                    type: string
+                    description: "The identification scheme identifier of the Invoice line object identifier. Codelist: UNCL1153."
+                    example: ABZ
+                  "#text":
+                    type: string
+                    description: An identifier for an object on which the invoice line is based, given by the Seller.
+                    example: AB12345
+                required:
+                  - "#text"
+              documentTypeCode:
+                type: string
+                description: Code "130" MUST be used to indicate an invoice object reference. Not used for other additional documents
+            required:
+              - iD
+              - documentTypeCode
+          allowanceCharge:
+            type: array
+            items:
+              type: object
+              properties:
+                chargeIndicator:
+                  type: string
+                  description: Use “true” when informing about Charges and “false” when informing about Allowances
+                  example: "false"
+                allowanceChargeReasonCode:
+                  type: string
+                  description: "The reason for the line level allowance or charge, expressed as a code. Codelist: UNCL5189;UNCL7161."
+                  example: 95
+                allowanceChargeReason:
+                  type: string
+                  description: The reason for the line level allowance or charge, expressed as text.
+                  example: Discount
+                multiplierFactorNumeric:
+                  type: number
+                  description: The percentage that may be used, in conjunction with the line level allowance base amount, to calculate the line level allowance or charge amount.
+                  example: 20
+                amount:
+                  type: object
+                  properties:
+                    currencyID:
+                      type: string
+                      description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                      example: EUR
+                    "#text":
+                      type: number
+                      description: The amount of an allowance or a charge, without VAT. Must be rounded to maximum 2 decimals
+                      example: 200
+                  required:
+                    - currencyID
+                    - "#text"
+                baseAmount:
+                  type: object
+                  properties:
+                    currencyID:
+                      type: string
+                      description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                      example: EUR
+                    "#text":
+                      type: number
+                      description: The base amount that may be used, in conjunction with the line level allowance or charge percentage, to calculate the line level allowance or charge amount. Must be rounded to maximum 2 decimals
+                      example: 1000
+                  required:
+                    - currencyID
+              required:
+                - chargeIndicator
+                - amount
+          item:
+            type: object
+            properties:
+              description:
+                type: string
+                description: A description for an item.The item description allows for describing the item and its features in more detail than the Item name.
+                example: Long description of the item on the invoice line
+              name:
+                type: string
+                description: A name for an item.
+                example: Item name
+              buyersItemIdentification:
+                type: object
+                properties:
+                  iD:
+                    type: string
+                    description: An identifier, assigned by the Buyer, for the item.
+                    example: 123455
+                required:
+                  - iD
+              sellersItemIdentification:
+                type: object
+                properties:
+                  iD:
+                    type: string
+                    description: An identifier, assigned by the Seller, for the item.
+                    example: 9873242
+                required:
+                  - iD
+              standardItemIdentification:
+                type: object
+                properties:
+                  iD:
+                    type: object
+                    properties:
+                      schemeID:
+                        type: string
+                        description: "The identification scheme identifier of the Item standard identifier Codelist: ICD."
+                        example: 0160
+                      "#text":
+                        type: string
+                        description: An item identifier based on a registered scheme.
+                        example: 10986700
+                    required:
+                      - schemeID
+                      - "#text"
+                required:
+                  - iD
+              originCountry:
+                type: object
+                properties:
+                  identificationCode:
+                    type: string
+                    description: "The code identifying the country from which the item originates. Codelist: ISO3166."
+                    example: CN
+                required:
+                  - identificationCode
+              commodityClassification:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    itemClassificationCode:
+                      type: object
+                      properties:
+                        listID:
+                          type: string
+                          description: "The identification scheme identifier of the Item classification identifier Codelist: UNCL7143."
+                          example: STI
+                        listVersionID:
+                          type: string
+                          description: The identification scheme version identifier of the Item classification identifier
+                        "#text":
+                          type: string
+                          description: A code for classifying the item by its type or nature.
+                          example: 9873242
+                      required:
+                        - listID
+                        - "#text"
+                  required:
+                    - itemClassificationCode
+              classifiedTaxCategory:
+                type: object
+                properties:
+                  iD:
+                    type: string
+                    enum:
+                      - AE
+                      - B
+                      - E
+                      - G
+                      - K
+                      - L
+                      - M
+                      - O
+                      - S
+                      - Z
+                    description: The VAT category code for the invoiced item.
+                    example: S
+                  percent:
+                    type: number
+                    description: The VAT rate, represented as percentage that applies to the invoiced item.
+                    example: 25
+                  taxScheme:
+                    type: object
+                    properties:
+                      iD:
+                        type: string
+                        description: Mandatory element. Use “VAT”
+                    required:
+                      - iD
+                required:
+                  - iD
+                  - taxScheme
+              additionalItemProperty:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                      description: The name of the attribute or property of the item.
+                      example: Color
+                    value:
+                      type: string
+                      description: The value of the attribute or property of the item.
+                      example: Black
+                  required:
+                    - name
+                    - value
+            required:
+              - name
+              - classifiedTaxCategory
+          price:
+            type: object
+            properties:
+              priceAmount:
+                type: object
+                properties:
+                  currencyID:
+                    type: string
+                    description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                    example: EUR
+                  "#text":
+                    type: number
+                    description: The price of an item, exclusive of VAT, after subtracting item price discount. The Item net price has to be equal with the Item gross price less the Item price discount, if they are both provided. Item price can not be negative.
+                    example: 23.45
+                required:
+                  - currencyID
+                  - "#text"
+              baseQuantity:
+                type: object
+                properties:
+                  unitCode:
+                    type: string
+                    description: "The unit of measure that applies to the Item price base quantity, must be the same as the unit code of the Invoiced/credited quantity. Codes for unit of packaging from UNECE Recommendation No. 21 can be used in accordance with the descriptions in the \"Intro\" section of UN/ECE Recommendation 20, Revision 11 (2015): The 2 character alphanumeric code values in UNECE Recommendation 21 shall be used. To avoid duplication with existing code values in UNECE Recommendation No. 20, each code value from UNECE Recommendation 21 shall be prefixed with an \u201cX\u201d, resulting in a 3 alphanumeric code when used as a unit of measure. Codelist: UNECERec20."
+                    example: C62
+                  "#text":
+                    type: number
+                    description: The number of item units to which the price applies.
+                    example: 1
+              allowanceCharge:
+                type: object
+                properties:
+                  chargeIndicator:
+                    type: string
+                    description: Mandatory element. Value must be “false”
+                  amount:
+                    type: object
+                    properties:
+                      currencyID:
+                        type: string
+                        description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                        example: EUR
+                      "#text":
+                        type: number
+                        description: The total discount subtracted from the Item gross price to calculate the Item net price.
+                        example: 100
+                    required:
+                      - currencyID
+                      - "#text"
+                  baseAmount:
+                    type: object
+                    properties:
+                      currencyID:
+                        type: string
+                        description: "Mandatory attribute. Use BT-5 Codelist: ISO4217."
+                        example: EUR
+                      "#text":
+                        type: number
+                        description: The unit price, exclusive of VAT, before subtracting Item price discount, can not be negative
+                        example: 123.45
+                    required:
+                      - currencyID
+                required:
+                  - chargeIndicator
+                  - amount
+            required:
+              - priceAmount
+        required:
+          - iD
+          - quantity
+          - lineExtensionAmount
+          - item
+          - price
